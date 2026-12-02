@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night: #102119;
+  --night-2: #1a2e24;
+  --night-3: #243b30;
+  --night-text: #c6d1ca;
+  --night-muted: #8fa096;
+  --night-rule: #2c4538;
+
+  --accent: #1f7a4d;
+  --accent-deep: #16603b;
+  --accent-tint: #e4f0e7;
+  --accent-soft: #b8d9c3;
+
+  --canvas-light: #fbfaf6;
+  --paper: #ffffff;
+  --ink: #15181a;
+  --stamp: #e9b949;
+  --danger: #d9604c;
+  --danger-text: #f28b79;
+  --danger-tint: #3a1f1b;
+  --success: #4fb883;
+
+  --background: var(--night);
+  --foreground: var(--paper);
+  --card: var(--night-2);
+  --card-foreground: var(--paper);
+  --popover: var(--night-2);
+  --popover-foreground: var(--paper);
+  --primary: var(--accent);
+  --primary-foreground: var(--paper);
+  --secondary: var(--night-3);
+  --secondary-foreground: var(--night-text);
+  --muted: var(--night-3);
+  --muted-foreground: var(--night-muted);
+  --border: var(--night-rule);
+  --input: var(--night-rule);
+  --ring: var(--accent-soft);
+  --destructive: var(--danger);
+  --radius: 14px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+  --color-night-text: var(--night-text);
+  --color-night-muted: var(--night-muted);
+  --color-night-rule: var(--night-rule);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-soft: var(--accent-soft);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-stamp: var(--stamp);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-tint: var(--danger-tint);
+  --color-success: var(--success);
+
+  --font-serif: var(--font-petrona), Georgia, serif;
+  --font-sans: var(--font-public-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--night-rule);
+  }
+
+  html {
+    background-color: var(--night);
+    color: var(--paper);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--night);
+    color: var(--paper);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary,
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar hiding for category chips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Menu tag tap flash feedback (150ms) */
+@keyframes tagTapFlash {
+  0% {
+    background-color: rgba(31, 122, 77, 0.35);
+    border-color: var(--accent-soft);
+  }
+  100% {
+    background-color: var(--night-2);
+    border-color: var(--night-rule);
+  }
+}
+
+.animate-tag-flash {
+  animation: tagTapFlash 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 58mm Thermal Receipt Printing */
+#receipt-print-portal {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 58mm !important;
+  }
+
+  body > *:not(#receipt-print-portal) {
+    display: none !important;
+  }
+
+  #receipt-print-portal {
+    display: block !important;
+    width: 48mm !important;
+    margin: 0 auto !important;
+    padding: 2mm 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: ui-monospace, "Courier New", monospace !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
 }
